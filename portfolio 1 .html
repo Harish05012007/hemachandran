@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hemachandran — SEO & Tech Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --surface:#111118;
+  --card:#16161f;
+  --border:#2a2a38;
+  --accent:#4f8ef7;
+  --accent2:#7c5cfc;
+  --teal:#2dd4bf;
+  --text:#f0f0f8;
+  --muted:#8888aa;
+  --faint:#3a3a52;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:0.02em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem 2.5rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15}
+.orb1{width:500px;height:500px;background:var(--accent2);top:-100px;right:-50px}
+.orb2{width:400px;height:400px;background:var(--accent);bottom:0;left:-100px}
+
+/* Hero Layout */
+.hero-container{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:1200px;
+  width:100%;
+  margin:0 auto;
+  gap:4rem;
+}
+
+.hero-content{
+  flex:1;
+  max-width:800px; 
+}
+
+.hero-image-wrapper{
+  /* Reduced size from 350px to 280px */
+  flex:0 0 280px; 
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.hero-image-wrapper::before{
+  content:'';
+  position:absolute;
+  inset:-10px;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius:30px;
+  opacity:0.3;
+  filter:blur(20px);
+  z-index:-1;
+  animation:floatOrb 6s ease-in-out infinite;
+}
+
+.hero-img{
+  width:100%;
+  height:auto;
+  border-radius:24px;
+  object-fit:cover;
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  animation:floatImg 6s ease-in-out infinite;
+}
+
+/* Float Animations */
+@keyframes floatImg{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+@keyframes floatOrb{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-15px) scale(1.05);}
+}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.3);border-radius:100px;padding:6px 16px;font-size:0.8rem;color:var(--accent);margin-bottom:1.8rem;font-weight:500}
+.dot{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:800;line-height:1.05;margin-bottom:1.4rem;letter-spacing:-0.02em}
+h1 .line2{background:linear-gradient(135deg,var(--accent),var(--accent2) 60%,var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:500px;margin-bottom:2.5rem;font-weight:300;line-height:1.8}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:10px;font-size:0.9rem;font-weight:500;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-resume{border-color:var(--accent2);color:var(--text)}
+.btn-resume:hover{background:rgba(124,92,252,0.1);border-color:var(--accent2)}
+
+.hero-stats{display:flex;gap:2.5rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--text)}
+.stat-label{font-size:0.8rem;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* SECTIONS */
+section{padding:5rem 2.5rem;max-width:1000px;margin:0 auto}
+.section-label{display:inline-block;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1rem}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:1rem;letter-spacing:-0.01em}
+.section-line{width:40px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin-bottom:2.5rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem}
+.about-text p strong{color:var(--text);font-weight:500}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem}
+.about-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1.2rem;color:var(--text)}
+.info-row{display:flex;align-items:center;gap:12px;margin-bottom:1rem;font-size:0.88rem}
+.info-icon{width:32px;height:32px;border-radius:8px;background:rgba(79,142,247,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-icon svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.info-label{color:var(--muted);font-size:0.78rem}
+.info-val{color:var(--text);font-weight:500}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:border-color 0.2s,transform 0.2s}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.skill-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.2rem}
+.sk-seo{background:rgba(79,142,247,0.12)}
+.sk-code{background:rgba(124,92,252,0.12)}
+.sk-soft{background:rgba(45,212,191,0.12)}
+.skill-card h3{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.8rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:0.75rem;padding:4px 10px;border-radius:100px;background:rgba(255,255,255,0.04);border:1px solid var(--faint);color:var(--muted)}
+
+/* EXPERIENCE */
+.exp-item{display:grid;grid-template-columns:120px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border)}
+.exp-item:last-child{border-bottom:none}
+.exp-date{font-size:0.8rem;color:var(--muted);padding-top:4px;line-height:1.5}
+.exp-badge{display:inline-block;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.25);color:var(--accent);font-size:0.7rem;padding:3px 10px;border-radius:100px;margin-bottom:0.6rem}
+.exp-role{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.3rem}
+.exp-company{font-size:0.9rem;color:var(--teal);margin-bottom:1rem;font-weight:500}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.exp-bullets li{font-size:0.9rem;color:var(--muted);padding-left:1.2rem;position:relative;line-height:1.7}
+.exp-bullets li::before{content:"→";position:absolute;left:0;color:var(--accent);font-size:0.8rem}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.edu-year{font-size:0.75rem;color:var(--accent);font-weight:600;margin-bottom:0.5rem;letter-spacing:0.05em}
+.edu-degree{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.3rem}
+.edu-school{font-size:0.85rem;color:var(--muted)}
+
+/* LANGUAGES */
+.lang-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:0.5rem}
+.lang-pill{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px}
+.lang-flag{font-size:1.4rem}
+.lang-name{font-weight:600;font-size:0.9rem}
+.lang-level{font-size:0.78rem;color:var(--muted)}
+
+/* CERT */
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:1.2rem;max-width:520px}
+.cert-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(79,142,247,0.2),rgba(124,92,252,0.2));border:1px solid rgba(79,142,247,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cert-icon svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cert-title{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:4px}
+.cert-sub{font-size:0.83rem;color:var(--muted)}
+.cert-status{display:inline-block;background:rgba(45,212,191,0.1);border:1px solid rgba(45,212,191,0.3);color:var(--teal);font-size:0.72rem;padding:3px 10px;border-radius:100px;margin-top:6px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text);transition:border-color 0.2s,transform 0.2s}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.contact-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-mail{background:rgba(79,142,247,0.12)}
+.ci-phone{background:rgba(45,212,191,0.12)}
+.ci-loc{background:rgba(124,92,252,0.12)}
+.ci-resume{background:rgba(79,142,247,0.12)}
+.contact-icon svg{width:18px;height:18px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ci-mail svg{stroke:var(--accent)}
+.ci-phone svg{stroke:var(--teal)}
+.ci-loc svg{stroke:var(--accent2)}
+.ci-resume svg{stroke:var(--accent)}
+.contact-label{font-size:0.75rem;color:var(--muted);margin-bottom:2px}
+.contact-val{font-weight:500;font-size:0.9rem;word-break:break-all}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-size:0.82rem;color:var(--muted)}
+footer span{color:var(--accent)}
+
+@media(max-width:900px){
+  .hero-container{flex-direction:column;text-align:center;gap:3rem}
+  .hero-actions{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-sub{margin:0 auto 2.5rem}
+  .hero-image-wrapper{flex:0 0 200px} 
+  .orb1{top:0;right:-200px}
+}
+
+@media(max-width:700px){
+  .about-grid,.skills-grid,.edu-grid,.contact-grid{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr}
+  .exp-date{padding-top:0}
+  nav{padding:1rem 1.2rem}
+  .nav-links{gap:1.2rem}
+  section{padding:3.5rem 1.2rem}
+  .hero{padding:6rem 1.2rem 3rem}
+  .hero-stats{gap:1.5rem}
+  .hero-image-wrapper{width:160px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Hemachandran</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+  
+  <div class="hero-container">
+    <!-- Left Side: Content -->
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Available for opportunities
+      </div>
+      <h1>
+        SEO Intern &amp;<br>
+        <span class="line2">Tech Enthusiast</span>
+      </h1>
+      <p class="hero-sub">BCA student at A.M. Jain College blending computer science with digital marketing. Currently optimising the web at Fyno Digital Marketing, one keyword at a time.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Get in Touch
+        </a>
+        <!-- Updated Resume Link -->
+        <a href="https://drive.google.com/file/d/1J3ZGZSQzd08m-Xu6TNc7v2-rawvhOqun/view?usp=drivesdk" target="_blank" class="btn btn-resume btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          View Resume
+        </a>
+        <a href="#experience" class="btn btn-outline">View Experience</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">2nd</div>
+          <div class="stat-label">Year BCA Student</div>
+        </div>
+        <div>
+          <div class="stat-num">4</div>
+          <div class="stat-label">Languages Spoken</div>
+        </div>
+        <div>
+          <div class="stat-num">IT &amp; SEO</div>
+          <div class="stat-label">Dual Expertise</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Image (Sung Jin Woo / Dark Aesthetic) -->
+    <div class="hero-image-wrapper">
+      <!-- 
+         NOTE: Replace the src below with your specific Sung Jin Woo image link if you have one.
+         This is a placeholder matching the dark aesthetic.
+      -->
+      <img src="data:image/webp;base64,UklGRnwJAABXRUJQVlA4IHAJAAAwMACdASrbANsAPp1KoEylpCMiI1JpULATiWdu4W3BAWrTyseXb4c7Tp3Mgn1p3ynFQiTfJ/whny7K5VmADrD9S+9L4oT0X2AP5d/g/RXz4PWHsGfrt6ZHsK/cf2IP2JGL/nQdWvl+/50HVr5fv+c/6VwSV54jd13wHJe6+pUhamSoOrWUJbY3/CRvJpAegkj7lhtxzpI7KYj2fTVt+lknlyh3Sb+iCj+Afu+dBrmfBG5IL7fGAAQFZD7SvsyKzErQKo1S3L9/oP+D90Yg9m7mr1Z+vn5gXZvhhc+xnxCiqP3/OS/atv/Zi4pFQvI7lzJeQwN2i7YuHVhvfFzgGkLSY30i63yDGFIze4bxSLFw2rEprZPo/3ROvFLa1ASrFZRv60jCnePwZrImoIE3pVJN7EmyLyQcQRRoe1lDEV8G5bgRe4abDJSbgmi2GUz863fvnQbOPs8kK5FRkepRrUOWDL6gK7Jm8FvXqH/9yDlfW18v3/THTEnj2q18v3/Og6Fpi4ixcOrW7egAAP7+VePK+ATSfpUyOP0UH7SLV98Tgy1wEcAomynhpq13VR8wcF3jCv0nQ4hpN8qpV8GtEFXbJSjKxVBPtE3YEhrJYWMV9sTYe8DQjuUzgRBejlnAUz+JaqtSv9uVeNbbBfckvlQ9k39zBAMkOUnVujFa3Ely5xCck4oiOABxvHW6PdG3OvNKkLtoLOPPYc2prQdhWpLONL7HHpyBQKDNAWbUkcdx/za8rWsHbu9+Gv8mmZq07evzqVc/qGICHz2KVtpDhkBwtvaVBQAKwIbpiShJ52+07f6yrHa5wmf/SpuOSybZRPqotKlRiGin+w0DZiP/Kv1zOlUTd+rqY8ycRXwHq7wA7fuCSnadHEghZZP6Vj5+FTlShkwkpddNqQAWKjCBJ7Jas44YG2D3rsAuz9CcRlTJoM48sAqHc1oIcG16icREYbDCaevDVptaTj99/stXrvYbbZy/1X73cLOT/TSimEAoRQ/UDTDnfei7aDjxr9UCjsBuUzWkY/bJrjJ7YY++7kCufypCm4hj+t5ZipOa5J8cFkiy8J5DRm/s6z9HekuF0lSRI6347VTr3+QApw31nm94EoScT5JFYnsLyteSxiM1Cd36M6/7uJclEF8emrbk2zckdvC/a2Jh2Ypa6zUSlkz/4LdPBm8GFfEfZv4DVwUPwY4m2tD4jXitab5T6TQ/dSwLiGahyhK+59i9G3mHthG057B60haC04/iCKThIUFBt+UXnGZ2dqcANrGHatHYU/Mcq4a6Nsk/R/LtZs03XUZC3yTjf1+spBGjX9VO7m5/+rJb9p+QtZwKazTtqfrdBznELUhfH9EoMkBKer4CcyrP2f4hrSNrfSIWDkDe/a+Hgn3he5mRoZgf43HxJ4VKg4uKmoWvOf3QjJScUKOr/TxLOO6P2guTHL+TvXxe9VnkDm6iVxvOqemfn5mcpP+wNA5f+whkawm9YMWJyatzvQNup/juECQTGzAKOeqN/NwBWN7TthiRxf6k5Zci5X/ehnBYfVBqSqchL9y6mikvnCd8nZuVC4ivmOftDOZMlh91LaVc89gEVvqRa4/aRAuYQxNat5FIR2AilkNBcD0qGNGxX+nu+J5EQkNnpyxVo0JS55THsjpjqnrbihEPFJmjACG3LzUErP7YI+sZpBgoGOnKZeQW1xzK5kOPrB6iue633LmJ3Z+76vw+pc3Yky4290wMzXeJHsoVSlZ2a6+YV35+xzBBmH/O5qNSdCnQ8h8WeMHXNiPpS0c+K7nOyJtn2VMyVvD1Yyu+4GTEc2Vu5KyZeqJTPkchyrxA2IRky5zSlPX7Y8+BX8hNvNfrGWd5KBmp4HkJ/NSYZfz/QAYbW9oeSWiVzwreWdDLhh+YIm3uDyYkb6XHu5vP9AyoeWW4yricBqamRj/8bC/ktz8io6KqEvAbuQso3UdpcpwrcXkrY+K+CHu3OwtnTSv9y/VsPBgGAt9sVaUFqot/QwKJIQAAzyDtDEdX3bo7ig2WinpQgIebSLKmk25t16J6V63ObgF2MfFPEBRYVINzaY9BsM7qMgjas8oi/ThDRZ/7vJleo3Y0FA27RDmqXGA15p4b15BhE6Hus71p55iNB6uq2VAr1SQe+9+q4Mx5jm6Hg3QWkvFX4nN4Z+as1xbs3xx16zAoEAiDKmWyXKxdWIBPIl9xd+XxHmP2qakl28iGRiSJYvO2i5tuiJu1UAT/FjW4RIrzQa7AcwJ4HQLcs23iUn9gLv31mOJlhx+uNzSsKRz8b0WWtE6U7C34JFGpVxDhQQHteUsOqwVUGPER6sNZvdbaSe63DPmN6Jrj7acSLSPkNQVF1kP8O78TMT1HLFfyl+SkTe8EIbz2Q10X2i7Hlt2AvMrMrcMGkASlYHjnWiE6Bj3b8PG1klFlzlG6arrB2KrpqKid8Z1NytuyMyMZCwUG1nXQ/YRCXId7uOr3LAqCH/itvkmhVC1qvFIahlsE4PeyyKw8decVGMeiGXvnNzVtGi2vAX32b+87Ndx/VGuB6VyePfkL3YID4xHGjtAI7AljUpY7dJT8MBoW5Jy/dhNuMhui5Q2r6mxJddqccRO4iW1OgT8DylmQwPdxAiEyUdkNYoUi2XTCBdhOE6qslctGENQClcByizf3xYNxga4+eSL0lRgGZYbqm+wXXZiT/vQe7VplMd7dtC9nZrgubr1UAhtyMAAxqlyBVmcgf/7EqzoNDZML/xN6x19kPtnLCDpLCVWFD8lv3v5C3mJbrhZ4yRsWLONmwU1HCc/V8f6N9qyvJC2eEPX0itYw58m3NLOMkBWGS/rbA7YBYa9+2zM1RwhXk34MnjMmsTsM0JZqc5JbjVzokaYt6P3WmtVf33BNDYAfh8jmrcDYIpvhMoiIsakjCNA5XNwinb+BlXE7eWxwppZCpUKGK5nnNqhJ2TpjNl2qFych7SjTHbR7U0QdZHRLxncZKcpCGBB0y1fZelYJb97XYJe5LO6NpHCZ0dZJtSozXymERzKxB4kcm5Wt6V/PyUE9vHqMC4AhVUk3+qOw0BqAYBpPsHwuMFaH5CFBJt2MvsWXArYfvZuVtBH10ROEMzOnmg+tSbr2ACaIkTZKCHdu1dFrjDOBxwsDAT2g8pW8NGm9z5zFM6TCtAF1wIwzGZ8MYjAeYPvqsGqyV7ORUCx2Y2y7IUuEdHAABQfmyrFQA+QpkBO/HFwQAAAA" alt="Hemachandran Portrait" alt="Sung Jin Woo Aesthetic" class="hero-img"/>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2>Who I Am</h2>
+  <div class="section-line"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Hemachandran</strong>, a second-year BCA student at A.M. Jain College, Chennai, with a genuine curiosity for how technology and the internet work together.</p>
+      <p>Currently interning as an <strong>SEO specialist at Fyno Digital Marketing</strong>, I work on optimising content, running technical audits, and helping businesses grow their organic reach through smart keyword strategies.</p>
+      <p>On the technical side, I'm building my foundation in <strong>C++, Java, Python, and web development</strong> — aiming to bridge the gap between engineering and digital marketing in my career.</p>
+      <p>I'm a <strong>quick learner</strong> who thrives on solving problems and picking up new skills fast. Whether it's debugging code or crafting SEO-optimised content, I bring discipline and curiosity to everything I do.</p>
+    </div>
+    <div>
+      <div class="about-card">
+        <h3>Quick Info</h3>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Location</div>
+            <div class="info-val">Chennai, Tamil Nadu</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Current Role</div>
+            <div class="info-val">SEO Intern @ Fyno</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Education</div>
+            <div class="info-val">BCA, A.M. Jain College</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Status</div>
+            <div class="info-val">Open to Opportunities</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Know</div>
+  <h2>Skills &amp; Tools</h2>
+  <div class="section-line"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon sk-seo">🔍</div>
+      <h3>SEO &amp; Digital Marketing</h3>
+      <div class="tags">
+        <span class="tag">On-Page SEO</span>
+        <span class="tag">Technical SEO</span>
+        <span class="tag">Keyword Research</span>
+        <span class="tag">SEO Audits</span>
+        <span class="tag">Competitor Analysis</span>
+        <span class="tag">SEO Blog Writing</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon sk-code">💻</div>
+      <h3>Programming &amp; Web</h3>
+      <div class="tags">
+        <span class="tag">C++</span>
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Data Structures</span>
+        <span class="tag">Basic System Knowledge</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon sk-soft">⚡</div>
+      <h3>Soft Skills</h3>
+      <div class="tags">
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Quick Learning</span>
+        <span class="tag">Organisation</span>
+        <span class="tag">Discipline</span>
+        <span class="tag">Team Collaboration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work History</div>
+  <h2>Experience</h2>
+  <div class="section-line"></div>
+  <div class="exp-item">
+    <div class="exp-date">May 2026<br>Present</div>
+    <div>
+      <div class="exp-badge">Current Role</div>
+      <div class="exp-role">SEO Intern</div>
+      <div class="exp-company">Fyno Digital Marketing · Chennai</div>
+      <ul class="exp-bullets">
+        <li>Writing optimised SEO blog content targeting relevant keywords to improve organic search visibility for clients.</li>
+        <li>Conducting comprehensive SEO audits to identify technical issues, on-page gaps, and improvement opportunities.</li>
+        <li>Performing competitor SEO analysis to benchmark client performance and develop data-driven strategies.</li>
+        <li>Applying AI-powered SEO tools to streamline content workflows and reduce turnaround time.</li>
+        <li>Collaborating with the team to implement keyword research and content recommendations aligned with client goals.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <h2>Education</h2>
+  <div class="section-line"></div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">2024 – PRESENT</div>
+      <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+      <div class="edu-school">A.M. Jain College, Chennai</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2022 – 2024</div>
+      <div class="edu-degree">Higher Secondary (Class XII)</div>
+      <div class="edu-school">Sivapuram Higher Secondary School, Tamil Nadu</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section>
+  <div class="section-label">Communication</div>
+  <h2>Languages</h2>
+  <div class="section-line"></div>
+  <div class="lang-row">
+    <div class="lang-pill">
+      <span class="lang-flag">🇮🇳</span>
+      <div>
+        <div class="lang-name">Tamil</div>
+        <div class="lang-level">Native</div>
+      </div>
+    </div>
+    <div class="lang-pill">
+      <span class="lang-flag">🇮🇳</span>
+      <div>
+        <div class="lang-name">Hindi</div>
+        <div class="lang-level">Proficient</div>
+      </div>
+    </div>
+    <div class="lang-pill">
+      <span class="lang-flag">🇬🇧</span>
+      <div>
+        <div class="lang-name">English</div>
+        <div class="lang-level">Proficient</div>
+      </div>
+    </div>
+    <div class="lang-pill">
+      <span class="lang-flag">🇮🇳</span>
+      <div>
+        <div class="lang-name">Malayalam</div>
+        <div class="lang-level">Proficient</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section>
+  <div class="section-label">Credentials</div>
+  <h2>Certifications</h2>
+  <div class="section-line"></div>
+  <div class="cert-card">
+    <div class="cert-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+    </div>
+    <div>
+      <div class="cert-title">SEO &amp; Digital Marketing</div>
+      <div class="cert-sub">Fyno Digital Marketing Internship Program</div>
+      <div class="cert-status">In Progress</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2>Get in Touch</h2>
+  <div class="section-line"></div>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:hemachandranselvakumar@gmail.com">
+      <div class="contact-icon ci-mail">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">hemachandranselvakumar@gmail.com</div>
+      </div>
+    </a>
+    <a class="contact-card" href="tel:+918072444640">
+      <div class="contact-icon ci-phone">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.89a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">+91 8072444640</div>
+      </div>
+    </a>
+    <!-- Updated Resume Link -->
+    <a class="contact-card" href="https://drive.google.com/file/d/1J3ZGZSQzd08m-Xu6TNc7v2-rawvhOqun/view?usp=drivesdk" target="_blank">
+      <div class="contact-icon ci-resume">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="12" y2="18"/><line x1="15" y1="15" x2="12" y2="18"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Resume</div>
+        <div class="contact-val">View on Drive</div>
+      </div>
+    </a>
+    <div class="contact-card" style="cursor:default">
+      <div class="contact-icon ci-loc">
+        <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-val">Chennai, Tamil Nadu, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with 💙 by <span>Hemachandran</span> · SEO Intern &amp; BCA Student · Chennai
+</footer>
+
+</body>
+</html>
